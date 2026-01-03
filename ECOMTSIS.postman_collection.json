@@ -1,0 +1,435 @@
+{
+	"info": {
+		"_postman_id": "82557dca-1a9c-493a-9791-2de24bcb42c2",
+		"name": "ECOMTSIS",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "39020428",
+		"_collection_link": "https://onkar8-5999.postman.co/workspace/onkar~7053cb1b-ca91-4835-8ca7-23b234c2068f/collection/39020428-82557dca-1a9c-493a-9791-2de24bcb42c2?action=share&source=collection_link&creator=39020428"
+	},
+	"item": [
+		{
+			"name": "auth",
+			"item": [
+				{
+					"name": "Register",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Alice Wonder\",\r\n  \"email\": \"alice@example.com\",\r\n  \"password\": \"alice123\",\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/auth/register",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "// {\r\n//     // user\r\n//     \"email\": \"alice@example.com\",\r\n//     \"password\": \"alice123\"\r\n// }\r\n\r\n{\r\n    // admin\r\n    \"email\": \"Onkar@gmail.com\",\r\n    \"password\": \"alice123\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/auth/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Products",
+			"item": [
+				{
+					"name": "ListProducts",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/products",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"products"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PostProduct",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5NThiM2I1Y2JkMGFmNzIwZjRhZjUwYSIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc2NzQyMTAxMywiZXhwIjoxNzY3NDI0NjEzfQ.ZLVzkh1clFM9Hrr6Pqw9V6bUhvlFd8ZfA5kxcDusH1E",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\":\"Product 3\",\r\n    \"description\":\"ABCD\",\r\n    \"price\":200,\r\n    \"availableStock\":10\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/products",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"products"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "PutProduct",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5NThiM2I1Y2JkMGFmNzIwZjRhZjUwYSIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc2NzQyNzE0OCwiZXhwIjoxNzY3NDMwNzQ4fQ.IpaJCX8NPLjQaRKl3spjWCkUi3B0s38C9P9AC7HLcd0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"Product 12\",\r\n    \"price\": 100,\r\n    \"availableStock\": 100\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/products/6958b78a47d2acfbab871386",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"products",
+								"6958b78a47d2acfbab871386"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "New Request",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5NThiM2I1Y2JkMGFmNzIwZjRhZjUwYSIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTc2NzQyMTAxMywiZXhwIjoxNzY3NDI0NjEzfQ.ZLVzkh1clFM9Hrr6Pqw9V6bUhvlFd8ZfA5kxcDusH1E",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/products/6958b78f47d2acfbab871388",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"products",
+								"6958b78f47d2acfbab871388"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Cart",
+			"item": [
+				{
+					"name": "getCart",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5NThhZDI1MTdiMzdmODk5YzJlYjdmMiIsInJvbGUiOiJVU0VSIiwiaWF0IjoxNzY3NDI3MTc0LCJleHAiOjE3Njc0MzA3NzR9.IQ0s6mopj7v5vdrYzwY7cRptxE5ZXLe2gek_Q6T2fyA",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/cart",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"cart"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "addItem",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5NThhZDI1MTdiMzdmODk5YzJlYjdmMiIsInJvbGUiOiJVU0VSIiwiaWF0IjoxNzY3NDIzNDE5LCJleHAiOjE3Njc0MjcwMTl9.8jAgw3tydVmkBY630bMYj2TIgV7-wBO8YwEfOnQtqCc",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"productId\":\"6958b78a47d2acfbab871386\",\r\n    \"quantity\":2\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/cart/items",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"cart",
+								"items"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "New Request",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5NThhZDI1MTdiMzdmODk5YzJlYjdmMiIsInJvbGUiOiJVU0VSIiwiaWF0IjoxNzY3NDIyMzU5LCJleHAiOjE3Njc0MjU5NTl9.wkS3N0pgAi7CPSYaZizN61QziPtzvbsOdtplDHooFCk",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/cart/items/6958b78f47d2acfbab871388",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"cart",
+								"items",
+								"6958b78f47d2acfbab871388"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Order",
+			"item": [
+				{
+					"name": "Checkout",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5NThhZDI1MTdiMzdmODk5YzJlYjdmMiIsInJvbGUiOiJVU0VSIiwiaWF0IjoxNzY3NDI3MTc0LCJleHAiOjE3Njc0MzA3NzR9.IQ0s6mopj7v5vdrYzwY7cRptxE5ZXLe2gek_Q6T2fyA",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/orders/checkout",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"orders",
+								"checkout"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getOrder",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5NThhZDI1MTdiMzdmODk5YzJlYjdmMiIsInJvbGUiOiJVU0VSIiwiaWF0IjoxNzY3NDIzNDE5LCJleHAiOjE3Njc0MjcwMTl9.8jAgw3tydVmkBY630bMYj2TIgV7-wBO8YwEfOnQtqCc",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/orders/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"orders",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "pay",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5NThhZDI1MTdiMzdmODk5YzJlYjdmMiIsInJvbGUiOiJVU0VSIiwiaWF0IjoxNzY3NDI3MTc0LCJleHAiOjE3Njc0MzA3NzR9.IQ0s6mopj7v5vdrYzwY7cRptxE5ZXLe2gek_Q6T2fyA",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/orders/6958ccc139674d0fab3876a5/pay",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"orders",
+								"6958ccc139674d0fab3876a5",
+								"pay"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Admin",
+			"item": [
+				{
+					"name": "getOrders",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "patchOrders",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
